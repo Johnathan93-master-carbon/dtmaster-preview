@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DT Master — Preview Homepage</title>
+  <meta name="description" content="La conformité, sans la surcharge. Plateforme ESG, GRC et IA frugale européenne pour les ETI." />
+
+  <!-- Montserrat font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      color: #071426;
+      background: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .pulse { animation: pulse-dot 2s ease-in-out infinite; }
+
+    .chip-blue {
+      display: inline-flex; align-items: center;
+      font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: 9999px;
+      background: #EEF3FD; color: #1A4C7C;
+      border: 1px solid #DDE4F4;
+    }
+    .chip-teal {
+      display: inline-flex; align-items: center;
+      font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: 9999px;
+      background: #E9F7F6; color: #116036;
+      border: 1px solid #A6CCB8;
+    }
+
+    /* Tabs personas */
+    .tab-btn {
+      font-family: 'Montserrat', sans-serif;
+      background: transparent; border: none;
+      cursor: pointer; padding: 1rem 1.25rem;
+      font-size: 14px; font-weight: 600;
+      color: #646F7D;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      display: flex; align-items: center; gap: 10px;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: #1A4C7C; }
+    .tab-btn.active { color: #1A4C7C; border-bottom-color: #1A4C7C; }
+    .tab-btn .role {
+      display: block; font-size: 10px; font-weight: 500;
+      color: #646F7D; text-transform: uppercase;
+      letter-spacing: 0.08em; margin-top: 2px;
+    }
+    .tab-btn.active .role { color: #116036; }
+    .tab-content { display: none; }
+    .tab-content.active { display: grid; }
+
+    .pain-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 6px 0; font-size: 13px; color: #646F7D; line-height: 1.5;
+    }
+    .benefit-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 6px 0; font-size: 13px; color: #081A36;
+      line-height: 1.5; font-weight: 500;
+    }
+
+    /* Dashboard mockups */
+    .mock-dashboard {
+      background: #FFFFFF; border: 1px solid #DDE4F4;
+      border-radius: 12px; padding: 1.25rem;
+      box-shadow: 0 4px 16px rgba(8,26,54,0.04);
+    }
+    .mock-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 0.75rem; border-bottom: 1px solid #F0F1F2; margin-bottom: 1rem;
+    }
+    .mock-title { font-size: 12px; font-weight: 700; color: #081A36; }
+    .mock-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .mock-kpi { background: #F5F8FC; border-radius: 8px; padding: 0.75rem; }
+    .mock-kpi-label {
+      font-size: 9px; color: #646F7D;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      font-weight: 600; margin-bottom: 4px;
+    }
+    .mock-kpi-value { font-size: 18px; font-weight: 700; color: #081A36; }
+    .mock-kpi-trend { font-size: 10px; font-weight: 600; margin-top: 2px; }
+    .mock-bar { height: 6px; background: #EEF3FD; border-radius: 9999px; overflow: hidden; margin-top: 6px; }
+    .mock-bar-fill { height: 100%; border-radius: 9999px; background: linear-gradient(90deg, #1A4C7C, #116036); }
+
+    /* Cards */
+    .uc-card {
+      background: #FFFFFF; border: 1px solid #DDE4F4;
+      border-radius: 14px; padding: 1.5rem 1.25rem;
+      display: flex; flex-direction: column;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .uc-card:hover { border-color: #1A4C7C; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(26,76,124,0.08); }
+
+    .case-card {
+      background: #FFFFFF; border: 1px solid #DDE4F4;
+      border-radius: 14px; padding: 2rem 1.75rem;
+      display: flex; flex-direction: column;
+      transition: all 0.2s;
+    }
+    .case-card:hover { border-color: #1A4C7C; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(26,76,124,0.08); }
+
+    .footer-link {
+      font-size: 13px; color: #A6CCE9;
+      margin-bottom: 8px; cursor: pointer;
+      display: block; transition: color 0.2s;
+      text-decoration: none;
+    }
+    .footer-link:hover { color: #FFFFFF; }
+
+    button { font-family: 'Montserrat', sans-serif; }
+
+    /* Preview banner */
+    .preview-banner {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: #081A36; color: #A6CCB8;
+      font-size: 11px; padding: 6px 1rem;
+      text-align: center; z-index: 9999;
+      font-weight: 600; letter-spacing: 0.05em;
+      border-bottom: 1px solid rgba(166,204,184,0.2);
+    }
+    .preview-banner span { color: #FFFFFF; }
+    body { padding-top: 28px; }
+
+    /* Responsive fallback basique */
+    @media (max-width: 900px) {
+      .grid-4-cols { grid-template-columns: repeat(2, 1fr) !important; }
+      .grid-3-cols { grid-template-columns: 1fr !important; }
+      .grid-tab-content { grid-template-columns: 1fr !important; }
+      .hero-title { font-size: 42px !important; }
+      .section-title { font-size: 30px !important; }
+      .nav-links { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-banner">
+    🎨 <span>DT Master — Homepage Preview</span> · Version pour revue équipe · Les onglets personas sont interactifs (clique DRSE / CISO / DPO / DAF)
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <div style="padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #F0F1F2; background: #FFFFFF;">
+    <div style="display: flex; align-items: center; gap: 36px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 34px; height: 34px; background: linear-gradient(135deg, #1A4C7C 0%, #195156 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 700; font-size: 17px;">C</div>
+        <div style="display: flex; flex-direction: column; line-height: 1;">
+          <span style="font-weight: 700; font-size: 14px; letter-spacing: 0.04em; color: #1A4C7C;">DT MASTER</span>
+          <span style="font-family: Georgia, serif; font-style: italic; font-size: 10px; color: #116036; margin-top: 2px;">Carbon</span>
+        </div>
+      </div>
+      <div class="nav-links" style="display: flex; gap: 24px; font-size: 13px; color: #464056; font-weight: 500;">
+        <span>Plateforme</span><span>Solutions</span><span>Cas clients</span><span>Ressources</span><span>À propos</span>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 16px; font-size: 13px;">
+      <span style="color: #646F7D; font-weight: 500;">FR · EN · 中</span>
+      <button style="background: linear-gradient(135deg, #1A4C7C 0%, #195156 100%); color: #FFFFFF; border: none; padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">Réserver une démo</button>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <div style="padding: 5rem 3rem 4rem; background: #FFFFFF;">
+    <div style="max-width: 720px;">
+      <div style="display: inline-flex; align-items: center; gap: 10px; background: #E9F7F6; border: 1px solid #A6CCB8; color: #116036; font-size: 12px; padding: 7px 14px; border-radius: 9999px; margin-bottom: 2rem; font-weight: 600;">
+        <span class="pulse" style="width: 7px; height: 7px; background: #116036; border-radius: 50%;"></span>
+        Plateforme ESG · GRC · IA frugale européenne
+      </div>
+      <h1 class="hero-title" style="font-size: 66px; line-height: 1.01; margin: 0 0 1.75rem; letter-spacing: -0.035em; font-weight: 700; color: #081A36;">
+        La conformité,<br/><span style="color: #116036; font-weight: 500; font-style: italic;">sans la surcharge.</span>
+      </h1>
+      <p style="font-size: 18px; color: #464056; line-height: 1.6; margin: 0 0 2rem; max-width: 560px;">
+        Une plateforme européenne pour piloter votre reporting ESG, votre gouvernance des risques numériques et votre passage à l'action — propulsée par une IA frugale conforme aux standards européens d'IA responsable.
+      </p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 2.75rem;">
+        <span class="chip-teal" style="font-size: 13px; padding: 8px 14px;"><span style="width: 8px; height: 8px; background: #195156; border-radius: 50%; margin-right: 8px;"></span>Risques</span>
+        <span class="chip-teal" style="font-size: 13px; padding: 8px 14px;"><span style="width: 8px; height: 8px; background: #195156; border-radius: 50%; margin-right: 8px;"></span>Conformité</span>
+        <span class="chip-teal" style="font-size: 13px; padding: 8px 14px;"><span style="width: 8px; height: 8px; background: #195156; border-radius: 50%; margin-right: 8px;"></span>Reporting</span>
+        <span class="chip-teal" style="font-size: 13px; padding: 8px 14px;"><span style="width: 8px; height: 8px; background: #195156; border-radius: 50%; margin-right: 8px;"></span>IA</span>
+      </div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <button style="background: linear-gradient(135deg, #1A4C7C 0%, #195156 100%); color: #FFFFFF; border: none; padding: 14px 26px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">Réserver une démo →</button>
+        <button style="background: #FFFFFF; color: #1A4C7C; border: 1.5px solid #1A4C7C; padding: 13px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">Voir la plateforme</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ BANDE LOGOS ============ -->
+  <div style="padding: 1.75rem 3rem; border-top: 1px solid #DDE4F4; background: #EEF3FD; display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap;">
+    <span style="font-size: 11px; color: #1A4C7C; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600;">Ils nous font confiance</span>
+    <div style="display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap;">
+      <span style="font-size: 15px; font-weight: 600; color: #081A36;">Steliau Technology</span>
+      <span style="font-size: 15px; font-weight: 600; color: #A6CCE9;">· · ·</span>
+      <span style="font-size: 15px; font-weight: 600; color: #A6CCE9;">· · ·</span>
+      <span style="font-size: 15px; font-weight: 600; color: #A6CCE9;">· · ·</span>
+    </div>
+  </div>
+
+  <!-- ============ HERO BLOC 2 - 3 VERBES ============ -->
+  <div style="padding: 6rem 3rem 2.5rem; background: #FFFFFF;">
+    <div style="max-width: 720px; margin: 0 auto; text-align: center;">
+      <p style="font-size: 11px; color: #116036; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 600; margin: 0 0 1rem;">Une plateforme, un flux continu</p>
+      <h2 class="section-title" style="font-size: 46px; line-height: 1.05; margin: 0 0 1.5rem; letter-spacing: -0.03em; font-weight: 700; color: #081A36;">
+        Mesurer. Piloter. <span style="color: #116036; font-style: italic; font-weight: 500;">Adapter.</span>
+      </h2>
+      <p style="font-size: 17px; color: #464056; line-height: 1.6; margin: 0 auto; max-width: 580px;">
+        De la collecte de la première donnée jusqu'à l'adaptation continue de votre stratégie face aux risques et aux réglementations — sur une seule plateforme, propulsée par une IA frugale européenne.
+      </p>
+    </div>
+  </div>
+
+  <!-- ============ 3 GRANDES CARTES DÉGRADÉES ============ -->
+  <div style="padding: 2rem 3rem 3rem; background: #FFFFFF;">
+    <div class="grid-3-cols" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+      <div style="background: linear-gradient(135deg, #1A4C7C 0%, #195156 100%); border-radius: 16px; padding: 2rem 1.75rem; color: #FFFFFF; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -30px; right: -30px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);"></div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;">
+          <span style="font-size: 56px; font-weight: 700; color: rgba(255,255,255,0.2); line-height: 1; letter-spacing: -0.04em;">01</span>
+          <div>
+            <h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF; margin: 0; letter-spacing: -0.02em;">Mesurer</h3>
+            <p style="font-size: 12px; color: #A6CCB8; margin: 2px 0 0; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;">Collect &amp; Calculate</p>
+          </div>
+        </div>
+        <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.55; margin: 0 0 1.25rem;">Connectez vos systèmes, collectez automatiquement les données, et laissez l'IA frugale calculer vos émissions, risques et indicateurs ESG.</p>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 12px; color: #FFFFFF; display: flex; align-items: center; gap: 8px;"><span style="width: 4px; height: 4px; background: #A6CCB8; border-radius: 50%;"></span>Intégrations ERP, SIRH, procurement</span>
+          <span style="font-size: 12px; color: #FFFFFF; display: flex; align-items: center; gap: 8px;"><span style="width: 4px; height: 4px; background: #A6CCB8; border-radius: 50%;"></span>Questionnaires fournisseurs automatisés</span>
+          <span style="font-size: 12px; color: #FFFFFF; display: flex; align-items: center; gap: 8px;"><span style="width: 4px; height: 4px; background: #A6CCB8; border-radius: 50%;"></span>Agents IA de collecte spécialisés</span>
+        </div>
+      </div>
+
+      <div style="background: linear-gradient(135deg, #195156 0%, #116036 100%); border-radius: 16px; padding: 2rem 1.75rem; color: #FFFFFF; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -30px; right: -30px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);"></div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;">
+          <span style="font-size: 56px; font-weight: 700; color: rgba(255,255,255,0.2); line-height: 1; letter-spacing: -0.04em;">02</span>
+          <div>
+            <h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF; margin: 0; letter-spacing: -0.02em;">Piloter</h3>
+            <p style="font-size: 12px; color: #A6CCB8; margin: 2px 0 0; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;">Comply &amp; Report</p>
+          </div>
+        </div>
+        <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.55; margin: 0 0 1.25rem;">Transformez vos données en reporting audit-ready et en pilotage des risques, pour 25+ réglementations européennes et internationales.</p>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 12px; color: #FFFFFF; display: flex; align-items: center; gap: 8px;"><span style="width: 4px; height: 4px; background: #A6CCB8; border-radius: 50%;"></span>Reporting multi-cadres (CSRD, ESRS, GRI…)</span>
+          <span style="font-size: 12px; color: #FFFFFF; display: flex; align-items: center; gap: 8px;"><span style="width: 4px; height: 4px; background: #A6CCB8; border-radius: 50%;"></span>Double matérialité, AIPD, cartographie risques</span>
+          <span style="font-size: 12px; color: #FFFFFF; display: flex; align-items: center; gap: 8px;"><span style="width: 4px; height: 4px; background: #A6CCB8; border-radius: 50%;"></span>Piste d'audit et traçabilité complètes</span>
+        </div>
+      </div>
+
+      <div style="background: linear-gradient(135deg, #116036 0%, #0A4A29 100%); border-radius: 16px; padding: 2rem 1.75rem; color: #FFFFFF; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -30px; right: -30px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);"></div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;">
+          <span style="font-size: 56px; font-weight: 700; color: rgba(255,255,255,0.2); line-height: 1; letter-spacing: -0.04em;">03</span>
+          <div>
+            <h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF; margin: 0; letter-spacing: -0.02em;">Adapter</h3>
+            <p style="font-size: 12px; color: #A6CCB8; margin: 2px 0 0; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;">Transform &amp; Adapt</p>
+          </div>
+        </div>
+        <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.55; margin: 0 0 1.25rem;">Transformez votre stratégie pour faire face aux risques et saisir les opportunités : décarbonation, MRV, marketplace carbone, insetting et adaptation continue.</p>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 12px; color: #FFFFFF; display: flex; align-items: center; gap: 8px;"><span style="width: 4px; height: 4px; background: #A6CCB8; border-radius: 50%;"></span>Trajectoires SBTi et plans de transition</span>
+          <span style="font-size: 12px; color: #FFFFFF; display: flex; align-items: center; gap: 8px;"><span style="width: 4px; height: 4px; background: #A6CCB8; border-radius: 50%;"></span>MRV &amp; marketplace crédits carbone</span>
+          <span style="font-size: 12px; color: #FFFFFF; display: flex; align-items: center; gap: 8px;"><span style="width: 4px; height: 4px; background: #A6CCB8; border-radius: 50%;"></span>Insetting &amp; engagement fournisseurs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ GRILLE CAS D'USAGE ============ -->
+  <div style="padding: 4rem 3rem 3rem; background: #EEF3FD;">
+    <div style="max-width: 900px; margin: 0 auto 2.5rem; text-align: center;">
+      <p style="font-size: 11px; color: #116036; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 600; margin: 0 0 0.75rem;">Cas d'usage par réglementation</p>
+      <h3 class="section-title" style="font-size: 34px; line-height: 1.1; margin: 0 0 1rem; letter-spacing: -0.025em; font-weight: 700; color: #081A36;">
+        Démarrez par l'obligation <span style="color: #116036; font-style: italic; font-weight: 500;">qui vous presse.</span>
+      </h3>
+      <p style="font-size: 15px; color: #464056; line-height: 1.55; margin: 0;">Choisissez une réglementation pour voir comment DT Master vous accompagne — étape par étape, preuves à l'appui.</p>
+    </div>
+
+    <div class="grid-4-cols" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 1200px; margin: 0 auto;">
+      <div class="uc-card">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+          <div style="width: 36px; height: 36px; background: #EEF3FD; border-radius: 8px; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A4C7C" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <span style="font-size: 10px; color: #E14D2A; background: #FEF2EB; padding: 3px 8px; border-radius: 9999px; font-weight: 700; text-transform: uppercase;">Reporting 2026</span>
+        </div>
+        <h4 style="font-size: 18px; font-weight: 700; color: #081A36; margin: 0 0 6px;">CSRD / VSME</h4>
+        <p style="font-size: 12px; color: #464056; line-height: 1.5; margin: 0 0 1rem; flex-grow: 1;">Double matérialité, ESRS, plan de transition — rapport de durabilité conforme et audit-ready.</p>
+        <span style="font-size: 12px; color: #1A4C7C; font-weight: 600;">Voir le parcours →</span>
+      </div>
+      <div class="uc-card">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+          <div style="width: 36px; height: 36px; background: #EEF3FD; border-radius: 8px; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A4C7C" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></div>
+          <span style="font-size: 10px; color: #E14D2A; background: #FEF2EB; padding: 3px 8px; border-radius: 9999px; font-weight: 700; text-transform: uppercase;">Paiement 2026</span>
+        </div>
+        <h4 style="font-size: 18px; font-weight: 700; color: #081A36; margin: 0 0 6px;">CBAM</h4>
+        <p style="font-size: 12px; color: #464056; line-height: 1.5; margin: 0 0 1rem; flex-grow: 1;">Ajustement carbone aux frontières : émissions incorporées, déclarations, coordination fournisseurs.</p>
+        <span style="font-size: 12px; color: #1A4C7C; font-weight: 600;">Voir le parcours →</span>
+      </div>
+      <div class="uc-card">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+          <div style="width: 36px; height: 36px; background: #EEF3FD; border-radius: 8px; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A4C7C" stroke-width="2"><path d="M13.73 21a2 2 0 01-3.46 0M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg></div>
+          <span style="font-size: 10px; color: #116036; background: #E9F7F6; padding: 3px 8px; border-radius: 9999px; font-weight: 700; text-transform: uppercase;">Obligatoire</span>
+        </div>
+        <h4 style="font-size: 18px; font-weight: 700; color: #081A36; margin: 0 0 6px;">Bilan Carbone</h4>
+        <p style="font-size: 12px; color: #464056; line-height: 1.5; margin: 0 0 1rem; flex-grow: 1;">Scopes 1-2-3, GHG Protocol, ADEME, plan d'action — publication Impact.ademe.fr.</p>
+        <span style="font-size: 12px; color: #1A4C7C; font-weight: 600;">Voir le parcours →</span>
+      </div>
+      <div class="uc-card">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+          <div style="width: 36px; height: 36px; background: #EEF3FD; border-radius: 8px; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A4C7C" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+          <span style="font-size: 10px; color: #116036; background: #E9F7F6; padding: 3px 8px; border-radius: 9999px; font-weight: 700; text-transform: uppercase;">Finance verte</span>
+        </div>
+        <h4 style="font-size: 18px; font-weight: 700; color: #081A36; margin: 0 0 6px;">Taxonomie UE</h4>
+        <p style="font-size: 12px; color: #464056; line-height: 1.5; margin: 0 0 1rem; flex-grow: 1;">Part CA, CapEx, OpEx alignés — critères techniques, DNSH, garanties minimales.</p>
+        <span style="font-size: 12px; color: #1A4C7C; font-weight: 600;">Voir le parcours →</span>
+      </div>
+      <div class="uc-card">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+          <div style="width: 36px; height: 36px; background: #EEF3FD; border-radius: 8px; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A4C7C" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></div>
+          <span style="font-size: 10px; color: #E14D2A; background: #FEF2EB; padding: 3px 8px; border-radius: 9999px; font-weight: 700; text-transform: uppercase;">Août 2026</span>
+        </div>
+        <h4 style="font-size: 18px; font-weight: 700; color: #081A36; margin: 0 0 6px;">EU AI Act</h4>
+        <p style="font-size: 12px; color: #464056; line-height: 1.5; margin: 0 0 1rem; flex-grow: 1;">Classification risque, inventaire IA, AIPD, supervision humaine — dossier audit-ready.</p>
+        <span style="font-size: 12px; color: #1A4C7C; font-weight: 600;">Voir le parcours →</span>
+      </div>
+      <div class="uc-card">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+          <div style="width: 36px; height: 36px; background: #EEF3FD; border-radius: 8px; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A4C7C" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+          <span style="font-size: 10px; color: #116036; background: #E9F7F6; padding: 3px 8px; border-radius: 9999px; font-weight: 700; text-transform: uppercase;">En vigueur</span>
+        </div>
+        <h4 style="font-size: 18px; font-weight: 700; color: #081A36; margin: 0 0 6px;">RGPD</h4>
+        <p style="font-size: 12px; color: #464056; line-height: 1.5; margin: 0 0 1rem; flex-grow: 1;">Registre des traitements, cartographie flux, AIPD, gestion droits et incidents.</p>
+        <span style="font-size: 12px; color: #1A4C7C; font-weight: 600;">Voir le parcours →</span>
+      </div>
+      <div class="uc-card">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+          <div style="width: 36px; height: 36px; background: #EEF3FD; border-radius: 8px; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A4C7C" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <span style="font-size: 10px; color: #E14D2A; background: #FEF2EB; padding: 3px 8px; border-radius: 9999px; font-weight: 700; text-transform: uppercase;">Fin 2027</span>
+        </div>
+        <h4 style="font-size: 18px; font-weight: 700; color: #081A36; margin: 0 0 6px;">NIS2</h4>
+        <p style="font-size: 12px; color: #464056; line-height: 1.5; margin: 0 0 1rem; flex-grow: 1;">Cybersécurité, chaîne d'approvisionnement, signalement 24h ANSSI, gouvernance dirigeants.</p>
+        <span style="font-size: 12px; color: #1A4C7C; font-weight: 600;">Voir le parcours →</span>
+      </div>
+      <div class="uc-card">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+          <div style="width: 36px; height: 36px; background: #EEF3FD; border-radius: 8px; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A4C7C" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div>
+          <span style="font-size: 10px; color: #116036; background: #E9F7F6; padding: 3px 8px; border-radius: 9999px; font-weight: 700; text-transform: uppercase;">Notation</span>
+        </div>
+        <h4 style="font-size: 18px; font-weight: 700; color: #081A36; margin: 0 0 6px;">Ecovadis</h4>
+        <p style="font-size: 12px; color: #464056; line-height: 1.5; margin: 0 0 1rem; flex-grow: 1;">4 piliers, collecte et analyse des écarts, soumission et suivi — objectif Gold/Silver.</p>
+        <span style="font-size: 12px; color: #1A4C7C; font-weight: 600;">Voir le parcours →</span>
+      </div>
+    </div>
+
+    <div style="max-width: 1200px; margin: 2rem auto 0;">
+      <div style="background: #FFFFFF; border: 1px solid #DDE4F4; border-radius: 14px; padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;">
+        <div>
+          <p style="font-size: 14px; font-weight: 700; color: #081A36; margin: 0 0 4px;">+17 autres conformités couvertes par DT Master</p>
+          <p style="font-size: 12px; color: #464056; margin: 0; line-height: 1.4;">SFDR · EUDR · CSDDD · TCFD · TNFD · SBTN · APER · CDP · GRI · Loi Sapin 2 · B Corp · Data Act · DSA · CRA · LEC Art.29 · SBTi · NIST</p>
+        </div>
+        <button style="background: #1A4C7C; color: #FFFFFF; border: none; padding: 11px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;">Voir toutes les 25 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ BLOC PERSONAS TABS ============ -->
+  <div style="padding: 5rem 3rem 4rem; background: #FFFFFF;">
+    <div style="max-width: 720px; margin: 0 auto 2.5rem; text-align: center;">
+      <p style="font-size: 11px; color: #116036; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 600; margin: 0 0 1rem;">Pour chaque métier, une vue adaptée</p>
+      <h2 class="section-title" style="font-size: 40px; line-height: 1.05; margin: 0 0 1.25rem; letter-spacing: -0.03em; font-weight: 700; color: #081A36;">
+        Une plateforme, <span style="color: #116036; font-style: italic; font-weight: 500;">quatre regards.</span>
+      </h2>
+      <p style="font-size: 16px; color: #464056; line-height: 1.55; margin: 0;">DT Master parle la langue de chaque fonction — avec les indicateurs, les workflows et les preuves qu'attend votre rôle.</p>
+    </div>
+
+    <div style="border-bottom: 1px solid #DDE4F4; display: flex; gap: 1rem; margin-bottom: 2.5rem; justify-content: center; flex-wrap: wrap;">
+      <button class="tab-btn active" data-tab="drse"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22c5-3 8-7 8-13V5l-8-3-8 3v4c0 6 3 10 8 13z"/><path d="M9 12l2 2 4-4"/></svg><span>DRSE<span class="role">Dir. Développement Durable</span></span></button>
+      <button class="tab-btn" data-tab="ciso"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg><span>CISO<span class="role">Cyber &amp; Risques numériques</span></span></button>
+      <button class="tab-btn" data-tab="dpo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>DPO<span class="role">Protection des données</span></span></button>
+      <button class="tab-btn" data-tab="daf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span>DAF<span class="role">Finance &amp; Investissement</span></span></button>
+    </div>
+
+    <div id="drse" class="tab-content active grid-tab-content" style="grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; max-width: 1100px; margin: 0 auto;">
+      <div>
+        <div class="chip-blue" style="font-size: 11px; padding: 5px 12px; margin-bottom: 1rem;">Directeur RSE / Durabilité</div>
+        <h3 style="font-size: 28px; line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.02em; font-weight: 700; color: #081A36;">Votre rapport CSRD, <span style="color: #116036; font-style: italic;">prêt à auditer.</span></h3>
+        <p style="font-size: 14px; color: #464056; line-height: 1.6; margin: 0 0 1.5rem;">Arrêtez de relancer manuellement vos fournisseurs et de jongler entre 10 fichiers Excel. DT Master centralise, calcule et produit vos rapports durabilité pour tous les cadres européens.</p>
+        <div style="margin-bottom: 1.5rem;">
+          <p style="font-size: 10px; color: #E14D2A; font-weight: 700; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.1em;">Ce qui vous ralentit aujourd'hui</p>
+          <div class="pain-row">✗&nbsp;&nbsp;Collecte manuelle auprès de centaines de fournisseurs</div>
+          <div class="pain-row">✗&nbsp;&nbsp;Double matérialité sous-traitée à des cabinets coûteux</div>
+          <div class="pain-row">✗&nbsp;&nbsp;Rapport CSRD qui prend 6+ mois chaque année</div>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <p style="font-size: 10px; color: #116036; font-weight: 700; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.1em;">Avec DT Master</p>
+          <div class="benefit-row">✓&nbsp;&nbsp;Questionnaires fournisseurs automatisés avec relances IA</div>
+          <div class="benefit-row">✓&nbsp;&nbsp;Analyse de double matérialité guidée par IA frugale</div>
+          <div class="benefit-row">✓&nbsp;&nbsp;Rapport ESRS pré-rempli, exportable XHTML/ESEF</div>
+        </div>
+        <p style="font-size: 11px; color: #646F7D; font-weight: 600; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.08em;">Réglementations couvertes</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+          <span class="chip-teal">CSRD / VSME</span><span class="chip-teal">ESRS</span><span class="chip-teal">Bilan Carbone</span><span class="chip-teal">CBAM</span><span class="chip-teal">Taxonomie UE</span><span class="chip-teal">TNFD</span><span class="chip-teal">CDP</span><span class="chip-teal">GRI</span>
+        </div>
+      </div>
+      <div class="mock-dashboard">
+        <div class="mock-header"><span class="mock-title">Rapport CSRD 2026</span><div style="display: flex; gap: 4px;"><span class="mock-dot" style="background: #E14D2A;"></span><span class="mock-dot" style="background: #F4B942;"></span><span class="mock-dot" style="background: #116036;"></span></div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1rem;">
+          <div class="mock-kpi"><div class="mock-kpi-label">Complétude</div><div class="mock-kpi-value">87<span style="font-size: 11px; color: #646F7D;">%</span></div><div class="mock-bar"><div class="mock-bar-fill" style="width: 87%;"></div></div></div>
+          <div class="mock-kpi"><div class="mock-kpi-label">Fournisseurs OK</div><div class="mock-kpi-value">1 642<span style="font-size: 11px; color: #646F7D;">/2000</span></div><div class="mock-bar"><div class="mock-bar-fill" style="width: 82%;"></div></div></div>
+        </div>
+        <div style="margin-bottom: 0.75rem;"><div style="font-size: 10px; color: #646F7D; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 8px;">ESRS — Progression</div><div style="display: flex; flex-direction: column; gap: 7px;">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 11px;"><span style="width: 50px; color: #464056; font-weight: 600;">E1 Clim.</span><div class="mock-bar" style="flex-grow: 1; margin: 0;"><div class="mock-bar-fill" style="width: 95%;"></div></div><span style="color: #116036; font-weight: 700;">95%</span></div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 11px;"><span style="width: 50px; color: #464056; font-weight: 600;">E4 Biod.</span><div class="mock-bar" style="flex-grow: 1; margin: 0;"><div class="mock-bar-fill" style="width: 78%;"></div></div><span style="color: #116036; font-weight: 700;">78%</span></div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 11px;"><span style="width: 50px; color: #464056; font-weight: 600;">S1 Eff.</span><div class="mock-bar" style="flex-grow: 1; margin: 0;"><div class="mock-bar-fill" style="width: 88%;"></div></div><span style="color: #116036; font-weight: 700;">88%</span></div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 11px;"><span style="width: 50px; color: #464056; font-weight: 600;">G1 Gouv.</span><div class="mock-bar" style="flex-grow: 1; margin: 0;"><div class="mock-bar-fill" style="width: 92%;"></div></div><span style="color: #116036; font-weight: 700;">92%</span></div>
+        </div></div>
+        <div style="background: #E9F7F6; border: 1px solid #A6CCB8; border-radius: 6px; padding: 8px 10px; font-size: 11px; color: #116036; font-weight: 600;">✨ IA a pré-rempli 124 data points cette semaine</div>
+      </div>
+    </div>
+
+    <div id="ciso" class="tab-content grid-tab-content" style="grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; max-width: 1100px; margin: 0 auto;">
+      <div>
+        <div class="chip-blue" style="font-size: 11px; padding: 5px 12px; margin-bottom: 1rem;">Chief Information Security Officer</div>
+        <h3 style="font-size: 28px; line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.02em; font-weight: 700; color: #081A36;">NIS2 sans la <span style="color: #116036; font-style: italic;">responsabilité pénale.</span></h3>
+        <p style="font-size: 14px; color: #464056; line-height: 1.6; margin: 0 0 1.5rem;">Avec NIS2, votre responsabilité devient personnelle. DT Master vous donne la cartographie, les workflows et les preuves dont vous avez besoin pour documenter votre gouvernance et respecter les délais de 24h.</p>
+        <div style="margin-bottom: 1.5rem;">
+          <p style="font-size: 10px; color: #E14D2A; font-weight: 700; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.1em;">Ce qui vous ralentit aujourd'hui</p>
+          <div class="pain-row">✗&nbsp;&nbsp;Inventaire des actifs critiques dispersé sur plusieurs outils</div>
+          <div class="pain-row">✗&nbsp;&nbsp;Notification d'incident ANSSI sous 24h sans workflow</div>
+          <div class="pain-row">✗&nbsp;&nbsp;Supply chain cyber impossible à auditer à l'échelle</div>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <p style="font-size: 10px; color: #116036; font-weight: 700; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.1em;">Avec DT Master</p>
+          <div class="benefit-row">✓&nbsp;&nbsp;Cartographie unifiée des actifs, risques et dépendances</div>
+          <div class="benefit-row">✓&nbsp;&nbsp;Workflow d'incident avec notification 24h automatisée</div>
+          <div class="benefit-row">✓&nbsp;&nbsp;Gouvernance dirigeants avec chaîne de preuves traçable</div>
+        </div>
+        <p style="font-size: 11px; color: #646F7D; font-weight: 600; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.08em;">Réglementations couvertes</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+          <span class="chip-teal">NIS2</span><span class="chip-teal">CRA</span><span class="chip-teal">DORA</span><span class="chip-teal">SecNumCloud</span><span class="chip-teal">NIST</span><span class="chip-teal">ISO 27001</span>
+        </div>
+      </div>
+      <div class="mock-dashboard">
+        <div class="mock-header"><span class="mock-title">NIS2 — Posture de sécurité</span><div style="display: flex; gap: 4px;"><span class="mock-dot" style="background: #E14D2A;"></span><span class="mock-dot" style="background: #F4B942;"></span><span class="mock-dot" style="background: #116036;"></span></div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1rem;">
+          <div class="mock-kpi"><div class="mock-kpi-label">Maturité NIS2</div><div class="mock-kpi-value">74<span style="font-size: 11px; color: #646F7D;">%</span></div><div class="mock-kpi-trend" style="color: #116036;">↑ +12% ce mois</div></div>
+          <div class="mock-kpi"><div class="mock-kpi-label">Incidents actifs</div><div class="mock-kpi-value">3</div><div class="mock-kpi-trend" style="color: #E14D2A;">1 en escalade</div></div>
+        </div>
+        <div style="margin-bottom: 0.75rem;"><div style="font-size: 10px; color: #646F7D; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 8px;">Fournisseurs critiques</div><div style="display: flex; flex-direction: column; gap: 5px;">
+          <div style="display: flex; justify-content: space-between; padding: 6px 8px; background: #F5F8FC; border-radius: 6px; font-size: 11px;"><span style="color: #081A36; font-weight: 600;">Cloud Provider A</span><span style="color: #116036; font-weight: 700;">● Conforme</span></div>
+          <div style="display: flex; justify-content: space-between; padding: 6px 8px; background: #F5F8FC; border-radius: 6px; font-size: 11px;"><span style="color: #081A36; font-weight: 600;">SaaS RH</span><span style="color: #F4B942; font-weight: 700;">● En cours</span></div>
+          <div style="display: flex; justify-content: space-between; padding: 6px 8px; background: #F5F8FC; border-radius: 6px; font-size: 11px;"><span style="color: #081A36; font-weight: 600;">Partenaire EDI</span><span style="color: #E14D2A; font-weight: 700;">● À évaluer</span></div>
+        </div></div>
+        <div style="background: #FEF2EB; border: 1px solid #F4B942; border-radius: 6px; padding: 8px 10px; font-size: 11px; color: #8B4513; font-weight: 600;">⚠ Incident INC-2843 : 18h restantes pour notifier l'ANSSI</div>
+      </div>
+    </div>
+
+    <div id="dpo" class="tab-content grid-tab-content" style="grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; max-width: 1100px; margin: 0 auto;">
+      <div>
+        <div class="chip-blue" style="font-size: 11px; padding: 5px 12px; margin-bottom: 1rem;">Data Protection Officer</div>
+        <h3 style="font-size: 28px; line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.02em; font-weight: 700; color: #081A36;">Votre registre des traitements, <span style="color: #116036; font-style: italic;">vivant.</span></h3>
+        <p style="font-size: 14px; color: #464056; line-height: 1.6; margin: 0 0 1.5rem;">Fini les registres Excel figés. DT Master maintient votre registre en temps réel, guide vos AIPD et orchestre vos demandes de droits dans les délais légaux.</p>
+        <div style="margin-bottom: 1.5rem;">
+          <p style="font-size: 10px; color: #E14D2A; font-weight: 700; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.1em;">Ce qui vous ralentit aujourd'hui</p>
+          <div class="pain-row">✗&nbsp;&nbsp;Registre des traitements maintenu manuellement</div>
+          <div class="pain-row">✗&nbsp;&nbsp;AIPD éparpillées, sans méthode unifiée</div>
+          <div class="pain-row">✗&nbsp;&nbsp;Demandes d'exercice de droits gérées par e-mail</div>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <p style="font-size: 10px; color: #116036; font-weight: 700; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.1em;">Avec DT Master</p>
+          <div class="benefit-row">✓&nbsp;&nbsp;Registre auto-maintenu depuis vos systèmes sources</div>
+          <div class="benefit-row">✓&nbsp;&nbsp;AIPD guidées avec bibliothèque de risques et modèles</div>
+          <div class="benefit-row">✓&nbsp;&nbsp;Workflow droits personnes avec SLA sous 1 mois</div>
+        </div>
+        <p style="font-size: 11px; color: #646F7D; font-weight: 600; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.08em;">Réglementations couvertes</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+          <span class="chip-teal">RGPD</span><span class="chip-teal">Data Act</span><span class="chip-teal">DSA</span><span class="chip-teal">EU AI Act (Art. 22)</span><span class="chip-teal">ePrivacy</span>
+        </div>
+      </div>
+      <div class="mock-dashboard">
+        <div class="mock-header"><span class="mock-title">RGPD — Registre &amp; demandes</span><div style="display: flex; gap: 4px;"><span class="mock-dot" style="background: #E14D2A;"></span><span class="mock-dot" style="background: #F4B942;"></span><span class="mock-dot" style="background: #116036;"></span></div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1rem;">
+          <div class="mock-kpi"><div class="mock-kpi-label">Traitements actifs</div><div class="mock-kpi-value">142</div><div class="mock-kpi-trend" style="color: #116036;">Tous à jour</div></div>
+          <div class="mock-kpi"><div class="mock-kpi-label">AIPD ouvertes</div><div class="mock-kpi-value">7</div><div class="mock-kpi-trend" style="color: #F4B942;">2 en révision</div></div>
+        </div>
+        <div style="margin-bottom: 0.75rem;"><div style="font-size: 10px; color: #646F7D; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 8px;">Demandes de droits — Délais</div><div style="display: flex; flex-direction: column; gap: 5px;">
+          <div style="display: flex; justify-content: space-between; padding: 6px 8px; background: #F5F8FC; border-radius: 6px; font-size: 11px;"><span style="color: #081A36; font-weight: 600;">Accès — DR-2847</span><span style="color: #116036; font-weight: 700;">J-24</span></div>
+          <div style="display: flex; justify-content: space-between; padding: 6px 8px; background: #F5F8FC; border-radius: 6px; font-size: 11px;"><span style="color: #081A36; font-weight: 600;">Effacement — DR-2850</span><span style="color: #F4B942; font-weight: 700;">J-8</span></div>
+          <div style="display: flex; justify-content: space-between; padding: 6px 8px; background: #F5F8FC; border-radius: 6px; font-size: 11px;"><span style="color: #081A36; font-weight: 600;">Portabilité — DR-2851</span><span style="color: #116036; font-weight: 700;">J-29</span></div>
+        </div></div>
+        <div style="background: #E9F7F6; border: 1px solid #A6CCB8; border-radius: 6px; padding: 8px 10px; font-size: 11px; color: #116036; font-weight: 600;">✓ 100% des demandes traitées dans les délais ce trimestre</div>
+      </div>
+    </div>
+
+    <div id="daf" class="tab-content grid-tab-content" style="grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; max-width: 1100px; margin: 0 auto;">
+      <div>
+        <div class="chip-blue" style="font-size: 11px; padding: 5px 12px; margin-bottom: 1rem;">Directeur Administratif &amp; Financier</div>
+        <h3 style="font-size: 28px; line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.02em; font-weight: 700; color: #081A36;">La finance verte, <span style="color: #116036; font-style: italic;">auditée.</span></h3>
+        <p style="font-size: 14px; color: #464056; line-height: 1.6; margin: 0 0 1.5rem;">Justifiez votre alignement Taxonomie et votre SFDR avec des preuves traçables. DT Master connecte vos flux comptables aux critères techniques européens et génère un dossier prêt pour les investisseurs.</p>
+        <div style="margin-bottom: 1.5rem;">
+          <p style="font-size: 10px; color: #E14D2A; font-weight: 700; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.1em;">Ce qui vous ralentit aujourd'hui</p>
+          <div class="pain-row">✗&nbsp;&nbsp;Part CA / CapEx / OpEx alignée calculée à la main</div>
+          <div class="pain-row">✗&nbsp;&nbsp;Classification SFDR Article 6 / 8 / 9 incertaine</div>
+          <div class="pain-row">✗&nbsp;&nbsp;Due diligence investisseurs : chasse aux données ESG</div>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <p style="font-size: 10px; color: #116036; font-weight: 700; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.1em;">Avec DT Master</p>
+          <div class="benefit-row">✓&nbsp;&nbsp;Allocation automatique des flux depuis votre ERP</div>
+          <div class="benefit-row">✓&nbsp;&nbsp;Classification SFDR guidée par IA avec justification documentée</div>
+          <div class="benefit-row">✓&nbsp;&nbsp;Impact financier des risques climat/nature chiffré</div>
+        </div>
+        <p style="font-size: 11px; color: #646F7D; font-weight: 600; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.08em;">Réglementations couvertes</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+          <span class="chip-teal">Taxonomie UE</span><span class="chip-teal">SFDR</span><span class="chip-teal">LEC Article 29</span><span class="chip-teal">TCFD</span><span class="chip-teal">CDP</span>
+        </div>
+      </div>
+      <div class="mock-dashboard">
+        <div class="mock-header"><span class="mock-title">Taxonomie UE — Alignement</span><div style="display: flex; gap: 4px;"><span class="mock-dot" style="background: #E14D2A;"></span><span class="mock-dot" style="background: #F4B942;"></span><span class="mock-dot" style="background: #116036;"></span></div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 1rem;">
+          <div class="mock-kpi"><div class="mock-kpi-label">CA aligné</div><div class="mock-kpi-value">34<span style="font-size: 11px; color: #646F7D;">%</span></div><div class="mock-kpi-trend" style="color: #116036;">↑ +8pts</div></div>
+          <div class="mock-kpi"><div class="mock-kpi-label">CapEx</div><div class="mock-kpi-value">52<span style="font-size: 11px; color: #646F7D;">%</span></div><div class="mock-kpi-trend" style="color: #116036;">↑ +15pts</div></div>
+          <div class="mock-kpi"><div class="mock-kpi-label">OpEx</div><div class="mock-kpi-value">28<span style="font-size: 11px; color: #646F7D;">%</span></div><div class="mock-kpi-trend" style="color: #F4B942;">Stable</div></div>
+        </div>
+        <div style="margin-bottom: 0.75rem;"><div style="font-size: 10px; color: #646F7D; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 8px;">Objectifs environnementaux</div><div style="display: flex; flex-direction: column; gap: 6px;">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 11px;"><span style="width: 100px; color: #464056; font-weight: 600;">Atténuation</span><div class="mock-bar" style="flex-grow: 1; margin: 0;"><div class="mock-bar-fill" style="width: 72%;"></div></div><span style="color: #116036; font-weight: 700;">72%</span></div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 11px;"><span style="width: 100px; color: #464056; font-weight: 600;">Adaptation</span><div class="mock-bar" style="flex-grow: 1; margin: 0;"><div class="mock-bar-fill" style="width: 45%;"></div></div><span style="color: #116036; font-weight: 700;">45%</span></div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 11px;"><span style="width: 100px; color: #464056; font-weight: 600;">Économie circ.</span><div class="mock-bar" style="flex-grow: 1; margin: 0;"><div class="mock-bar-fill" style="width: 33%;"></div></div><span style="color: #116036; font-weight: 700;">33%</span></div>
+        </div></div>
+        <div style="background: #E9F7F6; border: 1px solid #A6CCB8; border-radius: 6px; padding: 8px 10px; font-size: 11px; color: #116036; font-weight: 600;">✓ Dossier Taxonomie prêt pour audit externe</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DT MASTER AGENTS ============ -->
+  <div style="padding: 3rem 3rem; background: #FFFFFF;">
+    <div style="background: linear-gradient(135deg, rgba(26,76,124,0.03) 0%, rgba(17,96,54,0.03) 100%); border: 1px solid #DDE4F4; border-radius: 16px; padding: 2.5rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; max-width: 1200px; margin: 0 auto;">
+      <div>
+        <div class="chip-teal" style="font-size: 11px; padding: 5px 12px; margin-bottom: 1rem;"><span style="width: 6px; height: 6px; background: #116036; border-radius: 50%; margin-right: 6px;"></span>Produit autonome</div>
+        <h3 style="font-size: 28px; line-height: 1.1; margin: 0 0 0.75rem; letter-spacing: -0.025em; font-weight: 700; color: #081A36;">DT Master Agents</h3>
+        <p style="font-size: 14px; color: #464056; line-height: 1.55; margin: 0; max-width: 640px;">Des agents IA spécialisés, déployables sur vos propres systèmes ou sur notre plateforme. Audit de conformité EU AI Act, automatisation des workflows ESG et GRC, intégration ouverte.</p>
+      </div>
+      <button style="background: linear-gradient(135deg, #1A4C7C 0%, #195156 100%); color: #FFFFFF; border: none; padding: 13px 24px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;">Découvrir les Agents →</button>
+    </div>
+  </div>
+
+  <!-- ============ MÉTRIQUES ============ -->
+  <div style="padding: 4rem 3rem 3rem; background: #EEF3FD;">
+    <div style="max-width: 800px; margin: 0 auto 3rem; text-align: center;">
+      <p style="font-size: 11px; color: #116036; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 600; margin: 0 0 1rem;">La conformité réinventée pour l'ETI européenne</p>
+      <h2 class="section-title" style="font-size: 40px; line-height: 1.05; margin: 0 0 1rem; letter-spacing: -0.03em; font-weight: 700; color: #081A36;">
+        Des résultats mesurables, <span style="color: #116036; font-style: italic; font-weight: 500;">dès les premières semaines.</span>
+      </h2>
+    </div>
+    <div class="grid-4-cols" style="max-width: 1100px; margin: 0 auto; background: #FFFFFF; border: 1px solid #DDE4F4; border-radius: 16px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); overflow: hidden;">
+      <div style="text-align: center; padding: 1.5rem 1rem; border-right: 1px solid #DDE4F4;"><div style="font-size: 42px; font-weight: 700; color: #1A4C7C; letter-spacing: -0.03em; line-height: 1; margin-bottom: 0.5rem;">80<span style="font-size: 28px; color: #116036;">%</span></div><div style="font-size: 13px; color: #464056; font-weight: 500;">de temps gagné sur vos reportings ESG &amp; GRC</div></div>
+      <div style="text-align: center; padding: 1.5rem 1rem; border-right: 1px solid #DDE4F4;"><div style="font-size: 42px; font-weight: 700; color: #1A4C7C; letter-spacing: -0.03em; line-height: 1; margin-bottom: 0.5rem;">Semaines</div><div style="font-size: 13px; color: #464056; font-weight: 500;">pour être conforme, pas des mois</div></div>
+      <div style="text-align: center; padding: 1.5rem 1rem; border-right: 1px solid #DDE4F4;"><div style="font-size: 42px; font-weight: 700; color: #1A4C7C; letter-spacing: -0.03em; line-height: 1; margin-bottom: 0.5rem;">25<span style="font-size: 28px; color: #116036;">+</span></div><div style="font-size: 13px; color: #464056; font-weight: 500;">réglementations européennes couvertes</div></div>
+      <div style="text-align: center; padding: 1.5rem 1rem;"><div style="font-size: 32px; font-weight: 700; color: #1A4C7C; letter-spacing: -0.03em; line-height: 1; margin-bottom: 0.5rem;">IA frugale</div><div style="font-size: 13px; color: #464056; font-weight: 500;">européenne, conforme AI Act</div></div>
+    </div>
+  </div>
+
+  <!-- ============ CAS CLIENTS ============ -->
+  <div style="padding: 5rem 3rem 4rem; background: #FFFFFF;">
+    <div style="max-width: 800px; margin: 0 auto 3rem; text-align: center;">
+      <p style="font-size: 11px; color: #116036; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 600; margin: 0 0 1rem;">Ils nous font confiance</p>
+      <h2 class="section-title" style="font-size: 38px; line-height: 1.1; margin: 0 0 1rem; letter-spacing: -0.03em; font-weight: 700; color: #081A36;">
+        Des ETI aux grands groupes, <span style="color: #116036; font-style: italic; font-weight: 500;">un même standard.</span>
+      </h2>
+      <p style="font-size: 15px; color: #464056; line-height: 1.55; margin: 0;">Des industriels aux institutions financières, DT Master accompagne les acteurs qui choisissent une conformité ambitieuse et durable.</p>
+    </div>
+
+    <div class="grid-3-cols" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; max-width: 1200px; margin: 0 auto;">
+      <div class="case-card">
+        <div style="height: 50px; background: #F5F8FC; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;"><span style="color: #0066B3; font-size: 22px; letter-spacing: 0.02em; font-weight: 700;">EDF</span></div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 0.75rem;">
+          <span style="font-size: 10px; color: #116036; background: #E9F7F6; padding: 3px 8px; border-radius: 9999px; font-weight: 700; text-transform: uppercase;">Énergie</span>
+          <span style="font-size: 10px; color: #464056;">· Grand groupe</span>
+        </div>
+        <h4 style="font-size: 17px; font-weight: 700; color: #081A36; margin: 0 0 0.75rem; line-height: 1.3;">Pilotage des risques ESG à l'échelle du groupe</h4>
+        <p style="font-size: 13px; color: #464056; line-height: 1.55; margin: 0 0 1.25rem; flex-grow: 1;">Cartographie des risques climatiques et biodiversité, alignement avec les cadres TNFD et reporting CSRD consolidé multi-entités.</p>
+        <div style="border-top: 1px solid #F0F1F2; padding-top: 1rem;">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #464056; margin-bottom: 4px;"><span style="color: #116036;">✓</span>CSRD · TNFD · Taxonomie UE</div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #464056;"><span style="color: #116036;">✓</span>Reporting consolidé automatisé</div>
+        </div>
+        <span style="margin-top: 1.25rem; font-size: 12px; color: #1A4C7C; font-weight: 600;">Lire l'étude de cas →</span>
+      </div>
+
+      <div class="case-card">
+        <div style="height: 50px; background: #F5F8FC; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;"><span style="color: #151515; font-size: 20px; letter-spacing: 0.05em; font-weight: 700;">VOLKSWAGEN</span></div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 0.75rem;">
+          <span style="font-size: 10px; color: #116036; background: #E9F7F6; padding: 3px 8px; border-radius: 9999px; font-weight: 700; text-transform: uppercase;">Automobile</span>
+          <span style="font-size: 10px; color: #464056;">· Industriel mondial</span>
+        </div>
+        <h4 style="font-size: 17px; font-weight: 700; color: #081A36; margin: 0 0 0.75rem; line-height: 1.3;">Conformité RGPD sur les véhicules connectés</h4>
+        <p style="font-size: 13px; color: #464056; line-height: 1.55; margin: 0 0 1.25rem; flex-grow: 1;">Reclassification des données télémétrie et VIN, cartographie des flux transfrontaliers, AIPD automatisées et conformité Data Act dès la conception.</p>
+        <div style="border-top: 1px solid #F0F1F2; padding-top: 1rem;">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #464056; margin-bottom: 4px;"><span style="color: #116036;">✓</span>RGPD · Data Act · DSA</div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #464056;"><span style="color: #116036;">✓</span>3 AIPD à haut risque livrées</div>
+        </div>
+        <span style="margin-top: 1.25rem; font-size: 12px; color: #1A4C7C; font-weight: 600;">Lire l'étude de cas →</span>
+      </div>
+
+      <div class="case-card">
+        <div style="height: 50px; background: #F5F8FC; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;"><span style="color: #FDD700; background: #0F0F0F; padding: 6px 14px; border-radius: 4px; font-size: 18px; letter-spacing: -0.02em; font-weight: 800;">bpi<span style="color: #E30613;">france</span></span></div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 0.75rem;">
+          <span style="font-size: 10px; color: #116036; background: #E9F7F6; padding: 3px 8px; border-radius: 9999px; font-weight: 700; text-transform: uppercase;">Finance</span>
+          <span style="font-size: 10px; color: #464056;">· Institution publique</span>
+        </div>
+        <h4 style="font-size: 17px; font-weight: 700; color: #081A36; margin: 0 0 0.75rem; line-height: 1.3;">Automatisation des workflows ESG avec agents IA</h4>
+        <p style="font-size: 13px; color: #464056; line-height: 1.55; margin: 0 0 1.25rem; flex-grow: 1;">Déploiement d'agents IA spécialisés pour la collecte et la vérification des données durabilité sur le portefeuille d'investissement.</p>
+        <div style="border-top: 1px solid #F0F1F2; padding-top: 1rem;">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #464056; margin-bottom: 4px;"><span style="color: #116036;">✓</span>SFDR · Taxonomie · TNFD · GDPR</div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #464056;"><span style="color: #116036;">✓</span>DT Master Agents en production</div>
+        </div>
+        <span style="margin-top: 1.25rem; font-size: 12px; color: #1A4C7C; font-weight: 600;">Lire l'étude de cas →</span>
+      </div>
+    </div>
+
+    <div style="max-width: 1200px; margin: 3rem auto 0; text-align: center;">
+      <p style="font-size: 11px; color: #646F7D; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; margin: 0 0 1.5rem;">Aussi en confiance : nos clients, partenaires institutionnels &amp; académiques</p>
+      <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 2rem; align-items: center; padding: 2rem 0; border-top: 1px solid #F0F1F2; border-bottom: 1px solid #F0F1F2;">
+        <span style="font-weight: 600; color: #A6CCE9; font-size: 15px;">Steliau Tech.</span>
+        <span style="font-weight: 700; color: #A6CCE9; font-size: 16px;">ADEME</span>
+        <span style="font-weight: 700; color: #A6CCE9; font-size: 15px;">Banque Postale</span>
+        <span style="font-weight: 700; color: #A6CCE9; font-size: 15px;">Ivry-sur-Seine</span>
+        <span style="font-weight: 700; color: #A6CCE9; font-size: 15px; font-style: italic;">New Hope</span>
+        <span style="font-weight: 600; color: #A6CCE9; font-size: 14px;">CDC Biodiversité</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 2rem; align-items: center; padding: 1.5rem 0 0.5rem;">
+        <span style="font-weight: 600; color: #A6CCE9; font-size: 13px;">Berkeley Lab</span>
+        <span style="font-weight: 600; color: #A6CCE9; font-size: 13px;">Télécom SudParis</span>
+        <span style="font-weight: 600; color: #A6CCE9; font-size: 13px;">Polytechnique</span>
+        <span style="font-weight: 600; color: #A6CCE9; font-size: 13px;">AgroParisTech</span>
+        <span style="font-weight: 600; color: #A6CCE9; font-size: 13px;">LIST Luxembourg</span>
+        <span style="font-weight: 600; color: #A6CCE9; font-size: 13px; font-style: italic;">Forvis Mazars</span>
+      </div>
+      <div style="display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap;">
+        <div class="chip-teal" style="padding: 8px 14px; font-size: 12px;">🏆 Lauréat Huawei</div>
+        <div class="chip-teal" style="padding: 8px 14px; font-size: 12px;">🏆 Lauréat Microsoft</div>
+        <div class="chip-teal" style="padding: 8px 14px; font-size: 12px;">🏆 Visa Foundation</div>
+        <div class="chip-teal" style="padding: 8px 14px; font-size: 12px;">🏆 Act for Impact by BNP</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CTA FINAL ============ -->
+  <div style="padding: 5rem 3rem; background: linear-gradient(135deg, #081A36 0%, #0A2847 50%, #0A3A3D 100%); position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -80px; right: -80px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(17,96,54,0.15) 0%, transparent 70%);"></div>
+    <div style="position: absolute; bottom: -100px; left: 10%; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(26,76,124,0.2) 0%, transparent 70%);"></div>
+    <div style="max-width: 900px; margin: 0 auto; text-align: center; position: relative; z-index: 1;">
+      <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(166,204,184,0.15); border: 1px solid rgba(166,204,184,0.3); color: #A6CCB8; font-size: 12px; padding: 6px 14px; border-radius: 9999px; margin-bottom: 1.5rem; font-weight: 600;"><span style="width: 7px; height: 7px; background: #A6CCB8; border-radius: 50%;"></span>Démarrez en 30 minutes</div>
+      <h2 class="section-title" style="font-size: 54px; line-height: 1.05; margin: 0 0 1.5rem; letter-spacing: -0.035em; font-weight: 700; color: #FFFFFF;">
+        Prêt à reprendre la main sur<br/><span style="color: #A6CCB8; font-weight: 500; font-style: italic;">votre conformité ?</span>
+      </h2>
+      <p style="font-size: 18px; color: rgba(255,255,255,0.75); line-height: 1.55; margin: 0 auto 2.5rem; max-width: 620px;">Nos experts ESG &amp; GRC vous présentent la plateforme en conditions réelles — avec vos données, vos obligations, votre calendrier.</p>
+      <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <button style="background: linear-gradient(135deg, #1A4C7C 0%, #116036 100%); color: #FFFFFF; border: none; padding: 15px 30px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">Réserver une démo →</button>
+        <button style="background: rgba(255,255,255,0.08); color: #FFFFFF; border: 1.5px solid rgba(255,255,255,0.25); padding: 14px 28px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">Audit conformité gratuit</button>
+      </div>
+      <div style="margin-top: 2.5rem; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.65); font-weight: 500;"><span style="color: #A6CCB8;">✓</span>Sans engagement</div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.65); font-weight: 500;"><span style="color: #A6CCB8;">✓</span>Données hébergées en UE</div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.65); font-weight: 500;"><span style="color: #A6CCB8;">✓</span>Onboarding guidé 6 semaines</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <div style="background: #081A36; padding: 4rem 3rem 2rem; color: #FFFFFF;">
+    <div class="grid-4-cols" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 3rem; margin-bottom: 3rem;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+          <div style="width: 38px; height: 38px; background: linear-gradient(135deg, #1A4C7C 0%, #195156 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 700; font-size: 18px;">C</div>
+          <div style="display: flex; flex-direction: column; line-height: 1;">
+            <span style="font-weight: 700; font-size: 15px; letter-spacing: 0.04em; color: #FFFFFF;">DT MASTER</span>
+            <span style="font-family: Georgia, serif; font-style: italic; font-size: 11px; color: #A6CCB8; margin-top: 2px;">Carbon</span>
+          </div>
+        </div>
+        <p style="font-size: 13px; color: #A6CCE9; line-height: 1.6; margin: 0 0 1.5rem; max-width: 320px;">La plateforme européenne de conformité ESG, GRC et IA pour les ETI. Propulsée par une intelligence artificielle frugale, hébergée en France.</p>
+        <p style="font-size: 11px; color: #64809C; margin: 0;">🇫🇷 Paris · 🇨🇳 Shanghai · 🇱🇺 Luxembourg</p>
+      </div>
+      <div>
+        <p style="font-size: 12px; color: #FFFFFF; font-weight: 700; margin: 0 0 1rem; text-transform: uppercase; letter-spacing: 0.1em;">Plateforme</p>
+        <a class="footer-link">Mesurer</a><a class="footer-link">Piloter</a><a class="footer-link">Adapter</a><a class="footer-link">DT Master Agents</a><a class="footer-link">DT Master Intelligence</a>
+      </div>
+      <div>
+        <p style="font-size: 12px; color: #FFFFFF; font-weight: 700; margin: 0 0 1rem; text-transform: uppercase; letter-spacing: 0.1em;">Solutions</p>
+        <a class="footer-link">CSRD / ESRS</a><a class="footer-link">CBAM</a><a class="footer-link">EU AI Act</a><a class="footer-link">NIS2</a><a class="footer-link">Voir les 25 conformités →</a>
+      </div>
+      <div>
+        <p style="font-size: 12px; color: #FFFFFF; font-weight: 700; margin: 0 0 1rem; text-transform: uppercase; letter-spacing: 0.1em;">Ressources</p>
+        <a class="footer-link">Études de cas</a><a class="footer-link">Blog</a><a class="footer-link">Livres blancs</a><a class="footer-link">Webinaires</a><a class="footer-link">Centre d'aide</a>
+      </div>
+      <div>
+        <p style="font-size: 12px; color: #FFFFFF; font-weight: 700; margin: 0 0 1rem; text-transform: uppercase; letter-spacing: 0.1em;">Entreprise</p>
+        <a class="footer-link">À propos</a><a class="footer-link">Nos engagements</a><a class="footer-link">Partenaires</a><a class="footer-link">Carrières</a><a class="footer-link">Nous contacter</a>
+      </div>
+    </div>
+    <div style="max-width: 1200px; margin: 0 auto; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <p style="font-size: 12px; color: #64809C; margin: 0;">© 2026 DT Master Carbon SAS · Tous droits réservés</p>
+      <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+        <a style="font-size: 12px; color: #64809C; cursor: pointer;">Mentions légales</a>
+        <a style="font-size: 12px; color: #64809C; cursor: pointer;">Politique de confidentialité</a>
+        <a style="font-size: 12px; color: #64809C; cursor: pointer;">Cookies</a>
+        <a style="font-size: 12px; color: #64809C; cursor: pointer;">CGU</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const tabs = document.querySelectorAll('.tab-btn');
+      const contents = document.querySelectorAll('.tab-content');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-tab');
+          tabs.forEach(t => t.classList.remove('active'));
+          contents.forEach(c => c.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById(target).classList.add('active');
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
